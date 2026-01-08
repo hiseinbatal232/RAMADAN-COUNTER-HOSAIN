@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⏳ عداد رمضان 1447 | كم يوم باقي لرمضان؟</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a237e;
+            --secondary: #311b92;
+            --gold: #FFD700;
+            --green: #27ae60;
+            --light: #f5f5f5;
+            --dark: #121212;
+            --blue: #1a5fb4;
+            --purple: #9141ac;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary: #0d1b2a;
+            --secondary: #1b263b;
+            --light: #1e1e1e;
+            --dark: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        /* خلفية النجوم المتحركة */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* الهيدر */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            animation: fadeInDown 1s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            animation: moonPulse 3s infinite;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--gold), #FFD700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        /* العد التنازلي */
+        .countdown-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px 20px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .countdown-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .time-unit {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 15px;
+            padding: 25px 20px;
+            min-width: 130px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .time-unit:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .label {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        .separator {
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        .message {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+            border-right: 4px solid var(--gold);
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+
+        /* معلومات إضافية */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .info-card p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* تصميم خاص لقسم ليلة الإسراء */
+        .special-card {
+            position: relative;
+            background: linear-gradient(135deg, 
+                rgba(26, 35, 126, 0.25) 0%, 
+                rgba(49, 27, 146, 0.2) 50%,
+                rgba(106, 27, 154, 0.25) 100%) !important;
+            border: 2px solid rgba(255, 215, 0, 0.4) !important;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .special-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                #FFD700, 
+                #1a237e, 
+                #311b92,
+                #FFD700);
+            animation: shimmer 3s infinite linear;
+            background-size: 200% 100%;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .special-icon {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .special-icon .fa-mosque {
+            font-size: 2.8rem;
+            color: var(--gold);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .special-icon .fa-star-and-crescent {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 1.5rem;
+            color: #fff;
+            animation: spin 15s linear infinite;
+        }
+
+        .special-title {
+            font-size: 1.5rem !important;
+            color: var(--gold) !important;
+            margin-bottom: 15px !important;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .special-date {
+            font-size: 1.8rem !important;
+            color: #fff !important;
+            font-weight: 800 !important;
+            margin: 10px 0 !important;
+            background: linear-gradient(to right, #FFD700, #fff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 5px;
+        }
+
+        .special-gregorian {
+            font-size: 1.1rem !important;
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin-bottom: 15px !important;
+        }
+
+        .isra-description {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .isra-description p {
+            font-size: 1rem !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 400 !important;
+            line-height: 1.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* دعاء */
+        .prayer-section {
+            margin: 40px 0;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+
+        .prayer-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(26, 35, 126, 0.2));
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .prayer-text {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .translation {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* التاريخ الهجري */
+        .hijri-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+            animation: fadeInUp 1s ease 1.2s both;
+        }
+
+        .hijri-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--gold);
+        }
+
+        .hijri-date {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hijri-day, .hijri-month, .hijri-year {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        /* فوتر المطور */
+        .developer-footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            margin: 40px 0;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .developer-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .developer-info h3 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .developer-tag {
+            background: linear-gradient(45deg, #1a237e, #311b92);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            border: 3px solid var(--gold);
+            display: inline-block;
+            margin: 10px 0;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .developer-features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* الفوتر */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1s ease 1.5s both;
+        }
+
+        .footer-content p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: var(--gold);
+            color: #000;
+            transform: translateY(-5px);
+        }
+
+        /* تلميحات */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* الحركات */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes moonPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            .countdown-box {
+                gap: 10px;
+            }
+            
+            .time-unit {
+                min-width: 100px;
+                padding: 20px 15px;
+            }
+            
+            .number {
+                font-size: 2.8rem;
+            }
+            
+            .separator {
+                font-size: 2.5rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .prayer-text {
+                font-size: 1.4rem;
+            }
+            
+            .developer-tag {
+                font-size: 1.1rem;
+                padding: 12px 25px;
+            }
+            
+            .special-date {
+                font-size: 1.5rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .time-unit {
+                min-width: 80px;
+                padding: 15px 10px;
+            }
+            
+            .number {
+                font-size: 2.2rem;
+            }
+            
+            .label {
+                font-size: 1rem;
+            }
+            
+            .separator {
+                font-size: 1.8rem;
+            }
+            
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .developer-features {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .special-card {
+                order: -1; /* جعل قسم ليلة الإسراء يظهر أولاً على الجوال */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية النجوم المتحركة -->
+    <div class="stars-container" id="stars-container"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-moon"></i>
+                <h1>⏳ عداد الأيام المتبقية لرمضان 1447</h1>
+            </div>
+            <p class="subtitle">العد التنازلي الدقيق لشهر رمضان المبارك</p>
+            <p class="subtitle">رمضان 1447 يبدأ: <strong>١٨ فبراير ٢٠٢٦</strong> (١ رمضان ١٤٤٧)</p>
+        </header>
+
+        <main class="main-content">
+            <!-- العد التنازلي -->
+            <div class="countdown-section">
+                <div class="countdown-box">
+                    <div class="time-unit">
+                        <div class="number" id="days">٠٠</div>
+                        <div class="label">أيام</div>
+                    </div>
+                    <div class="separator">:</div>
+                    <div class="time-unit">
+                        <div class="number" id="hours">٠٠</div>
+                        <div class="label">ساعات</div>
+                    </div>
+                    <div class="separator">:</div>
+                    <div class="time-unit">
+                        <div class="number" id="minutes">٠٠</div>
+                        <div class="label">دقائق</div>
+                    </div>
+                    <div class="separator">:</div>
+                    <div class="time-unit">
+                        <div class="number" id="seconds">٠٠</div>
+                        <div class="label">ثواني</div>
+                    </div>
+                </div>
+
+                <div class="message">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span id="message-text">جاري حساب الوقت المتبقي لرمضان 1447...</span>
+                </div>
+            </div>
+
+            <!-- معلومات إضافية -->
+            <div class="info-section">
+                <div class="info-card">
+                    <i class="fas fa-calendar-star"></i>
+                    <h3>بداية رمضان 1447</h3>
+                    <p>١٨ فبراير ٢٠٢٦</p>
+                    <small>١ رمضان ١٤٤٧</small>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>التوقيت المحلي</h3>
+                    <p id="current-time">--:--:--</p>
+                    <small id="time-zone">توقيت مكة المكرمة</small>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>الأيام المتبقية في رجب</h3>
+                    <p id="rajab-days">١١ يوم</p>
+                    <small>من ١٩ إلى ٣٠ رجب</small>
+                </div>
+            </div>
+
+            <!-- معلومات شهرية -->
+            <div class="info-section">
+                <div class="info-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>اليوم الهجري الحالي</h3>
+                    <p id="current-hijri">١٩ رجب ١٤٤٧</p>
+                    <small>الموافق <span id="current-gregorian">٢٤ يناير ٢٠٢٥</span></small>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>الصيام المستحب</h3>
+                    <p>الاثنين والخميس</p>
+                    <small>وأيام البيض (١٣، ١٤، ١٥)</small>
+                </div>
+                
+                <div class="info-card">
+                    <i class="fas fa-cloud-moon"></i>
+                    <h3>القمر الهلالي</h3>
+                    <p id="moon-phase">محدب متزايد</p>
+                    <small>إضاءة <span id="moon-illumination">٨٥٪</span></small>
+                </div>
+            </div>
+
+            <!-- دعاء -->
+            <div class="prayer-section">
+                <div class="prayer-card">
+                    <p class="prayer-text">اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبَ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ</p>
+                    <p class="translation">اللهم بارك لنا في رجب وشعبان وبلغنا رمضان</p>
+                </div>
+            </div>
+
+            <!-- التاريخ الهجري -->
+            <div class="hijri-section">
+                <h2><i class="fas fa-calendar"></i> التقويم الهجري</h2>
+                <div class="hijri-date">
+                    <div class="hijri-day">١٩</div>
+                    <div class="hijri-month">رَجَب</div>
+                    <div class="hijri-year">١٤٤٧ هـ</div>
+                </div>
+                <p style="margin-top: 15px; color: #ccc; font-size: 1.1rem;">
+                    الشهر السابع من السنة الهجرية - من الأشهر الحرم
+                </p>
+            </div>
+
+            <!-- معلومات إسلامية -->
+            <div class="info-section">
+                <div class="info-card tooltip">
+                    <i class="fas fa-book-quran"></i>
+                    <h3>فضل شهر رجب</h3>
+                    <p>من الأشهر الحرم</p>
+                    <small>ذو القعدة، ذو الحجة، المحرم، رجب</small>
+                    <div class="tooltiptext">
+                        رجب من الأشهر الحرم التي حرم الله فيها القتال، وهو شهر الإسراء والمعراج
+                    </div>
+                </div>
+                
+                <div class="info-card tooltip">
+                    <i class="fas fa-hands-praying"></i>
+                    <h3>العبادة في رجب</h3>
+                    <p>الصيام والذكر</p>
+                    <small>الدعاء مستجاب</small>
+                    <div class="tooltiptext">
+                        يستحب الصيام في رجب، خصوصاً أول خميس منه، والإكثار من الاستغفار والتسبيح
+                    </div>
+                </div>
+                
+                <!-- قسم ليلة الإسراء المعدل -->
+                <div class="info-card special-card" id="isra-miraj-card">
+                    <div class="special-icon">
+                        <i class="fas fa-mosque"></i>
+                        <i class="fas fa-star-and-crescent"></i>
+                    </div>
+                    <h3 class="special-title">ليلة الإسراء والمعراج</h3>
+                    <p class="special-date">٢٧ رجب ١٤٤٧</p>
+                    <p class="special-gregorian">الموافق ١ فبراير ٢٠٢٥</p>
+                    <div class="isra-description">
+                        <p>رحلة النبي محمد ﷺ من المسجد الحرام إلى المسجد الأقصى ثم عروجه إلى السماوات العلى</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم المطور المميز -->
+            <div class="developer-footer">
+                <div class="developer-info">
+                    <h3>👨‍💻 تم التصميم والبرمجة بواسطة</h3>
+                    <div class="developer-tag">
+                        <i class="fas fa-code"></i> ENG: Hosein Batal
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 1rem; max-width: 600px; line-height: 1.6;">
+                        موقع إلكتروني متكامل يجمع بين الدقة التقنية والجمالية الإسلامية، 
+                        مصمم خصيصاً لمتابعة العد التنازلي لرمضان 1447 بدقة عالية وتجربة مستخدم فريدة.
+                    </p>
+                    <div class="developer-features">
+                        <div class="feature" style="color: #4CAF50;">
+                            <i class="fas fa-check-circle"></i> دقة حسابية فائقة
+                        </div>
+                        <div class="feature" style="color: #2196F3;">
+                            <i class="fas fa-check-circle"></i> تصميم تفاعلي متجاوب
+                        </div>
+                        <div class="feature" style="color: #FF9800;">
+                            <i class="fas fa-check-circle"></i> تحديثات مباشرة
+                        </div>
+                        <div class="feature" style="color: #9C27B0;">
+                            <i class="fas fa-check-circle"></i> معلومات إسلامية قيمة
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- الفوتر -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p style="color: var(--gold); font-size: 1.2rem; font-weight: 600;">
+                    اللهم بلغنا رمضان وأعنا على صيامه وقيامه
+                </p>
+                <p>⏳ موقع عداد رمضان 1447 - جميع الحقوق محفوظة © 2025</p>
+                <div class="social-icons">
+                    <button id="theme-toggle" class="social-icon" title="تبديل السمة">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button onclick="refreshPage()" class="social-icon" title="تحديث البيانات">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button onclick="sharePage()" class="social-icon" title="مشاركة الموقع">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                    <button onclick="showCredits()" class="social-icon" title="معلومات المطور">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                    <button onclick="showDeveloperInfo()" class="social-icon" title="حول المطور">
+                        <i class="fas fa-user-tie"></i>
+                    </button>
+                </div>
+                <p style="font-size: 0.9rem; margin-top: 20px; color: #aaa;">
+                    * جميع التواريخ بناءً على الحسابات الفلكية والتقويمات الموثوقة
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ========== إعدادات الموقع ==========
+        const SITE_CONFIG = {
+            ramadanDate: new Date('2026-02-18'), // 18 فبراير 2026
+            currentDate: new Date('2025-01-24'), // 24 يناير 2025
+            hijriInfo: {
+                day: 19,
+                month: 'رجب',
+                year: 1447,
+                monthNumber: 7
+            },
+            developer: {
+                name: 'ENG: Hosein Batal',
+                year: 2025,
+                skills: ['Web Development', 'UI/UX Design', 'Frontend Programming'],
+                email: 'hosein@example.com'
+            }
+        };
+
+        // ========== العناصر ==========
+        const elements = {
+            days: document.getElementById('days'),
+            hours: document.getElementById('hours'),
+            minutes: document.getElementById('minutes'),
+            seconds: document.getElementById('seconds'),
+            message: document.getElementById('message-text'),
+            currentTime: document.getElementById('current-time'),
+            timeZone: document.getElementById('time-zone'),
+            rajabDays: document.getElementById('rajab-days'),
+            currentHijri: document.getElementById('current-hijri'),
+            currentGregorian: document.getElementById('current-gregorian'),
+            moonPhase: document.getElementById('moon-phase'),
+            moonIllumination: document.getElementById('moon-illumination'),
+            starsContainer: document.getElementById('stars-container')
+        };
+
+        // ========== المتغيرات ==========
+        let countdownInterval;
+        let starCount = 150;
+
+        // ========== تهيئة الموقع ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSite();
+            startAllTimers();
+            createStars();
+            setupEventListeners();
+        });
+
+        // ========== تهيئة الموقع ==========
+        function initializeSite() {
+            // تعيين المعلومات الثابتة
+            elements.rajabDays.textContent = '١١ يوم';
+            elements.currentHijri.textContent = `${SITE_CONFIG.hijriInfo.day} ${SITE_CONFIG.hijriInfo.month} ${SITE_CONFIG.hijriInfo.year}`;
+            elements.currentGregorian.textContent = '٢٤ يناير ٢٠٢٥';
+            
+            // تحديث معلومات القمر
+            updateMoonInfo();
+            
+            // تحديث المنطقة الزمنية
+            updateTimeZone();
+        }
+
+        // ========== إعداد المستمعين للأحداث ==========
+        function setupEventListeners() {
+            // تبديل السمة
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+            
+            // تأثير النجوم عند التمرير
+            window.addEventListener('scroll', function() {
+                const stars = document.querySelectorAll('.star');
+                const scrolled = window.scrollY;
+                
+                stars.forEach(star => {
+                    const speed = star.style.width.replace('px', '') * 0.5;
+                    star.style.transform = `translateY(${scrolled * speed * 0.01}px)`;
+                });
+            });
+            
+            // تأثير خاص عند النقر على قسم ليلة الإسراء
+            document.getElementById('isra-miraj-card').addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-5px)';
+                }, 200);
+                
+                // عرض معلومات إضافية عن ليلة الإسراء
+                showIsraMirajInfo();
+            });
+        }
+
+        // ========== بدء جميع المؤقتات ==========
+        function startAllTimers() {
+            updateCountdown();
+            updateCurrentTime();
+            
+            countdownInterval = setInterval(updateCountdown, 1000);
+            setInterval(updateCurrentTime, 1000);
+            setInterval(updateMoonInfo, 60000);
+        }
+
+        // ========== إنشاء النجوم ==========
+        function createStars() {
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // حجم عشوائي للنجم
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // موقع عشوائي
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // تأخير عشوائي للوميض
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                // شفافية عشوائية
+                star.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                elements.starsContainer.appendChild(star);
+            }
+        }
+
+        // ========== تحديث العد التنازلي ==========
+        function updateCountdown() {
+            const now = new Date();
+            const timeRemaining = SITE_CONFIG.ramadanDate - now;
+            
+            if (timeRemaining <= 0) {
+                handleRamadanArrival();
+                return;
+            }
+            
+            const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+            
+            updateDisplay(days, hours, minutes, seconds);
+            updateMessage(days);
+        }
+
+        // ========== تحديث العرض ==========
+        function updateDisplay(days, hours, minutes, seconds) {
+            elements.days.textContent = toArabicNumbers(days.toString().padStart(2, '0'));
+            elements.hours.textContent = toArabicNumbers(hours.toString().padStart(2, '0'));
+            elements.minutes.textContent = toArabicNumbers(minutes.toString().padStart(2, '0'));
+            elements.seconds.textContent = toArabicNumbers(seconds.toString().padStart(2, '0'));
+        }
+
+        // ========== تحديث الرسالة ==========
+        function updateMessage(daysRemaining) {
+            const messages = [
+                { days: 390, text: 'اللهم بلغنا رمضان 1447 وأعنا على صيامه وقيامه' },
+                { days: 365, text: 'عام هجري كامل يفصلنا عن رمضان 1447' },
+                { days: 300, text: 'استعد لرمضان 1447، شهر المغفرة والرحمة' },
+                { days: 200, text: 'أقل من 200 يوم وتصلنا نسمات رمضان!' },
+                { days: 100, text: 'ثلاثة أرقام فقط! 100 يوم لرمضان 1447' },
+                { days: 60, text: 'شهرين فقط! هل أنت مستعد لرمضان 1447؟' },
+                { days: 30, text: 'شهر واحد! ابدأ بالتجهيز لرمضان الكريم' },
+                { days: 14, text: 'أسبوعين! اللهُمَّ سَلِّمْنِي إِلَى رَمَضَانَ' },
+                { days: 7, text: 'أقل من أسبوع! استعد لاستقبال رمضان' },
+                { days: 3, text: 'عدة أيام وتستقبل الأمة رمضان 1447!' },
+                { days: 1, text: 'غداً بإذن الله نستقبل هلال رمضان 1447!' },
+                { days: 0, text: '🎉 مبارك عليكم الشهر! رمضان كريم 1447! 🎉' }
+            ];
+            
+            const message = messages.find(m => daysRemaining >= m.days) || messages[0];
+            elements.message.textContent = message.text;
+        }
+
+        // ========== وصول رمضان ==========
+        function handleRamadanArrival() {
+            clearInterval(countdownInterval);
+            
+            elements.days.textContent = '٠٠';
+            elements.hours.textContent = '٠٠';
+            elements.minutes.textContent = '٠٠';
+            elements.seconds.textContent = '٠٠';
+            
+            elements.message.textContent = '🎉 مبارك عليكم الشهر! رمضان كريم 1447! 🎉';
+            
+            celebrateRamadan();
+        }
+
+        // ========== احتفال رمضان ==========
+        function celebrateRamadan() {
+            document.body.style.animation = 'pulse 2s infinite';
+            
+            const colors = ['#27ae60', '#2ecc71', '#3498db', '#9b59b6'];
+            let i = 0;
+            
+            const celebration = setInterval(() => {
+                document.body.style.background = `
+                    linear-gradient(135deg, ${colors[i]} 0%, ${colors[(i + 1) % colors.length]} 100%)
+                `;
+                i = (i + 1) % colors.length;
+            }, 1000);
+            
+            // إضافة نجوم أكثر
+            addMoreStars();
+            
+            setTimeout(() => {
+                clearInterval(celebration);
+                document.body.style.background = 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)';
+                document.body.style.animation = '';
+            }, 10000);
+        }
+
+        // ========== إضافة نجوم أكثر ==========
+        function addMoreStars() {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = '2px';
+                star.style.height = '2px';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animation = 'twinkle 1s infinite';
+                elements.starsContainer.appendChild(star);
+            }
+        }
+
+        // ========== تحديث الوقت الحالي ==========
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-SA', {
+                hour12: true,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            elements.currentTime.textContent = toArabicNumbers(timeString);
+        }
+
+        // ========== تحديث المنطقة الزمنية ==========
+        function updateTimeZone() {
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            let displayZone = 'توقيت مكة المكرمة';
+            
+            if (timezone.includes('Riyadh') || timezone.includes('Arab')) {
+                displayZone = 'توقيت الرياض';
+            } else if (timezone.includes('Cairo')) {
+                displayZone = 'توقيت القاهرة';
+            } else if (timezone.includes('Dubai')) {
+                displayZone = 'توقيت دبي';
+            } else if (timezone.includes('Amman')) {
+                displayZone = 'توقيت عمان';
+            }
+            
+            elements.timeZone.textContent = displayZone;
+        }
+
+        // ========== تحديث معلومات القمر ==========
+        function updateMoonInfo() {
+            // حساب بسيط لمرحلة القمر (تقريبي)
+            const now = new Date();
+            const hijriDay = SITE_CONFIG.hijriInfo.day;
+            let phase, illumination;
+            
+            if (hijriDay <= 7) {
+                phase = 'هلال متزايد';
+                illumination = Math.round((hijriDay / 7) * 30 + 10);
+            } else if (hijriDay <= 14) {
+                phase = 'محدب متزايد';
+                illumination = Math.round((hijriDay / 14) * 50 + 30);
+            } else if (hijriDay <= 21) {
+                phase = 'بدر كامل';
+                illumination = 95;
+            } else {
+                phase = 'محدب متناقص';
+                illumination = Math.round(((30 - hijriDay) / 9) * 50 + 30);
+            }
+            
+            elements.moonPhase.textContent = phase;
+            elements.moonIllumination.textContent = `${illumination}%`;
+        }
+
+        // ========== عرض معلومات ليلة الإسراء ==========
+        function showIsraMirajInfo() {
+            const info = `
+            🕌 *ليلة الإسراء والمعراج* 🕌
+
+            📅 التاريخ: 27 رجب 1447 هـ
+            📅 الموافق: 1 فبراير 2025 م
+            
+            🎯 *أهم أحداث الرحلة:*
+            • الإسراء من المسجد الحرام إلى المسجد الأقصى
+            • الصلاة بالأنبياء في المسجد الأقصى
+            • المعراج إلى السماوات السبع
+            • فرض الصلوات الخمس
+            • رؤية الآيات الكبرى
+            
+            💫 *الدروس المستفادة:*
+            • مكانة القدس في الإسلام
+            • أهمية الصلاة
+            • عظمة النبوة
+            • قدرة الله المطلقة
+            
+            📖 قال تعالى: "سُبْحَانَ الَّذِي أَسْرَى بِعَبْدِهِ لَيْلاً مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ لِنُرِيَهُ مِنْ آيَاتِنَا إِنَّهُ هُوَ السَّمِيعُ البَصِيرُ" (الإسراء:1)
+            `;
+            
+            alert(info);
+        }
+
+        // ========== تبديل السمة ==========
+        function toggleTheme() {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const icon = document.getElementById('theme-toggle').querySelector('i');
+            
+            if (currentTheme === 'dark') {
+                document.body.removeAttribute('data-theme');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                icon.title = 'التبديل إلى السمة الداكنة';
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                icon.title = 'التبديل إلى السمة الفاتحة';
+            }
+        }
+
+        // ========== تحديث الصفحة ==========
+        function refreshPage() {
+            location.reload();
+        }
+
+        // ========== مشاركة الموقع ==========
+        function sharePage() {
+            const shareData = {
+                title: '⏳ عداد رمضان 1447 - تصميم ENG: Hosein Batal',
+                text: `موقع رائع لمتابعة العد التنازلي لرمضان 1447\nتصميم وإشراف: ${SITE_CONFIG.developer.name}\nرمضان يبدأ: 18 فبراير 2026\nالأيام المتبقية: ${elements.days.textContent} يوم`,
+                url: window.location.href
+            };
+            
+            if (navigator.share) {
+                navigator.share(shareData);
+            } else {
+                const shareText = `
+                ╔════════════════════════════╗
+                ║     ⏳ عداد رمضان 1447     ║
+                ╠════════════════════════════╣
+                ║ 👨‍💻 المطور: ${SITE_CONFIG.developer.name} ║
+                ║ 📅 رمضان يبدأ: 18 فبراير 2026 ║
+                ║ ⏱️ الأيام المتبقية: ${elements.days.textContent} يوم ║
+                ║ 🔗 الرابط: ${window.location.href} ║
+                ╚════════════════════════════╝
+                `;
+                alert(shareText);
+            }
+        }
+
+        // ========== عرض معلومات المطور ==========
+        function showCredits() {
+            alert(`🎨 موقع عداد رمضان 1447\n\n👨‍💻 المطور: ${SITE_CONFIG.developer.name}\n📅 سنة التطوير: ${SITE_CONFIG.developer.year}\n\n✨ المميزات:\n• حساب دقيق للأيام المتبقية\n• تصميم تفاعلي وجذاب\n• معلومات إسلامية مفيدة\n• تحديث مباشر للوقت\n• نجوم متحركة في الخلفية\n\n🕌 اللهم بلغنا رمضان`);
+        }
+
+        // ========== عرض معلومات المطور التفصيلية ==========
+        function showDeveloperInfo() {
+            const skills = SITE_CONFIG.developer.skills.join('\n• ');
+            const info = `
+            ===============================
+            👨‍💻 معلومات المطور
+            ===============================
+            الاسم: ${SITE_CONFIG.developer.name}
+            التخصص: تطوير الويب والتصميم
+            سنة العمل: ${SITE_CONFIG.developer.year}
+            
+            🛠️ المهارات:
+            • ${skills}
+            
+            📧 للتواصل: ${SITE_CONFIG.developer.email}
+            
+            💡 ملاحظة:
+            هذا الموقع تم تطويره بخبرة واحترافية
+            لتقديم أفضل تجربة للمستخدمين.
+            ===============================
+            `;
+            alert(info);
+        }
+
+        // ========== تحويل الأرقام إلى عربية ==========
+        function toArabicNumbers(str) {
+            const arabicNumbers = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return str.replace(/\d/g, function(digit) {
+                return arabicNumbers[parseInt(digit)];
+            });
+        }
+
+        // ========== رسالة بدء التشغيل ==========
+        console.log('🚀 موقع عداد رمضان 1447 يعمل بنجاح!');
+        console.log('👨‍💻 تم التصميم والبرمجة بواسطة: ENG: Hosein Batal');
+        console.log('📅 رمضان 1447 يبدأ: 18 فبراير 2026');
+        console.log('⭐ مميزات الموقع:');
+        console.log('   • نجوم متحركة في الخلفية');
+        console.log('   • قسم مطور مميز');
+        console.log('   • معلومات إسلامية قيمة');
+        console.log('   • تصميم متجاوب مع جميع الأجهزة');
+        console.log('   • تحديث مباشر للوقت والتاريخ');
+        console.log('   • قسم ليلة الإسراء والمعراج المميز');
+    </script>
+</body>
+</html>
